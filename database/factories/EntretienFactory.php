@@ -20,8 +20,6 @@ class EntretienFactory extends Factory
     {
         return [
 
-            'candidature_id' => Candidature::factory(),
-
             'type' => fake()->randomElement([
                 'telephone',
                 'technique',

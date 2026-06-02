@@ -13,9 +13,11 @@ class CandidatureController extends Controller
 {
     public function index(Request $request)
     {
-        $query = auth()->user()
-            ->candidatures()
-            ->with(['entretiens', 'documents']);
+        if (auth()->user()->isAdmin()) {
+            $query = Candidature::with(['entretiens', 'documents', 'user']);
+        } else {
+            $query = auth()->user()->candidatures()->with(['entretiens', 'documents']);
+        }
 
         if ($request->filled('statut')) {
             $query->where('statut', $request->statut);
@@ -112,11 +114,11 @@ class CandidatureController extends Controller
 
     public function archives()
     {
-        $candidatures = auth()->user()
-            ->candidatures()
-            ->onlyTrashed()
-            ->latest()
-            ->get();
+        if (auth()->user()->isAdmin()) {
+            $candidatures = Candidature::onlyTrashed()->with('user')->latest()->get();
+        } else {
+            $candidatures = auth()->user()->candidatures()->onlyTrashed()->latest()->get();
+        }
 
         return view('candidatures.archives', compact('candidatures'));
     }

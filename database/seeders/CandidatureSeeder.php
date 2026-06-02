@@ -14,10 +14,15 @@ class CandidatureSeeder extends Seeder
      */
     public function run(): void
     {
-        $user = User::factory()->create([
-            'name' => 'Nicolas Test',
-            'email' => 'test@test.com'
-        ]);
+        $user = User::updateOrCreate(
+            ['email' => 'nico@test.com'],
+            [
+                'name' => 'Nicolas Test',
+                'role' => 'admin',
+                'email_verified_at' => now(),
+                'password' => bcrypt('password'),
+            ]
+        );
 
         Candidature::factory(10)->create([
             'user_id' => $user->id
