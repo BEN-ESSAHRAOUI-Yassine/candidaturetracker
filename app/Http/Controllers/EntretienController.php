@@ -5,9 +5,30 @@ use App\Http\Requests\StoreEntretienRequest;
 use App\Http\Requests\UpdateEntretienRequest;
 use App\Models\Candidature;
 use App\Models\Entretien;
+use Illuminate\Http\Request;
 
 class EntretienController extends Controller
 {
+    public function index(Request $request)
+    {
+        $this->authorize('viewAny', Entretien::class);
+
+        $query = Entretien::whereHas('candidature', function ($q) {
+            $q->where('user_id', auth()->id());
+        })->with('candidature');
+
+        if ($request->filled('type')) {
+            $query->where('type', $request->type);
+        }
+        if ($request->filled('resultat')) {
+            $query->where('resultat', $request->resultat);
+        }
+
+        $entretiens = $query->latest('date_entretien')->get();
+
+        return view('entretiens.index', compact('entretiens'));
+    }
+
     public function store(
         StoreEntretienRequest $request,
         Candidature $candidature

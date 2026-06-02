@@ -35,6 +35,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/candidatures/{candidature}/entretiens',[EntretienController::class,'store'])->name('entretiens.store');
     Route::get('/entretiens/{entretien}/edit',[EntretienController::class, 'edit'])->name('entretiens.edit');
     Route::put('/entretiens/{entretien}',[EntretienController::class, 'update'])->name('entretiens.update');
+    Route::get('/entretiens',[EntretienController::class, 'index'])->name('entretiens.index');
     Route::delete('/entretiens/{entretien}',[EntretienController::class, 'destroy'])->name('entretiens.destroy');
     Route::get('/documents/{document}/download',[DocumentController::class, 'download'])->name('documents.download');
     Route::delete('/documents/{document}',[DocumentController::class, 'destroy'])->name('documents.destroy');
