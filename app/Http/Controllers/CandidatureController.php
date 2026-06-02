@@ -25,6 +25,14 @@ class CandidatureController extends Controller
             $query->where('priorite', $request->priorite);
         }
 
+        if ($request->filled('nb_entretiens_min')) {
+            $query->has('entretiens', '>=', (int) $request->nb_entretiens_min);
+        }
+
+        if ($request->filled('nb_entretiens_max')) {
+            $query->has('entretiens', '<=', (int) $request->nb_entretiens_max);
+        }
+
         $candidatures = $query
             ->latest()
             ->get();

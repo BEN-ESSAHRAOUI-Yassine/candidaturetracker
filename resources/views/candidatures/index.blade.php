@@ -21,7 +21,7 @@
             <div class="glass rounded-2xl p-5 lg:sticky lg:top-24">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="font-mono text-xs text-text-muted uppercase tracking-widest">Filtres</h3>
-                    @if (request()->has('statut') || request()->has('priorite'))
+                    @if (request()->has('statut') || request()->has('priorite') || request()->has('nb_entretiens_min') || request()->has('nb_entretiens_max'))
                         <a href="{{ route('candidatures.index') }}" class="font-mono text-[10px] text-neon-orange hover:text-neon-orange/80 transition">Réinitialiser</a>
                     @endif
                 </div>
@@ -45,6 +45,20 @@
                             <option value="medium" {{ request('priorite') == 'medium' ? 'selected' : '' }}>Moyenne</option>
                             <option value="low" {{ request('priorite') == 'low' ? 'selected' : '' }}>Faible</option>
                         </select>
+                    </div>
+                    <div class="flex gap-2">
+                        <div class="flex-1">
+                            <x-input-label for="nb_entretiens_min" value="Entretiens min" />
+                            <x-text-input id="nb_entretiens_min" name="nb_entretiens_min" type="number" min="0"
+                                class="mt-1.5 block w-full" placeholder="Min"
+                                :value="request('nb_entretiens_min')" />
+                        </div>
+                        <div class="flex-1">
+                            <x-input-label for="nb_entretiens_max" value="Entretiens max" />
+                            <x-text-input id="nb_entretiens_max" name="nb_entretiens_max" type="number" min="0"
+                                class="mt-1.5 block w-full" placeholder="Max"
+                                :value="request('nb_entretiens_max')" />
+                        </div>
                     </div>
                     <x-primary-button class="w-full justify-center">
                         <svg class="w-3.5 h-3.5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
