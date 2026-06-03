@@ -67,6 +67,7 @@
                                     <option value="offer_received" {{ old('statut') == 'offer_received' ? 'selected' : '' }}>Offre reçue</option>
                                     <option value="rejected" {{ old('statut') == 'rejected' ? 'selected' : '' }}>Refusé</option>
                                     <option value="abandoned" {{ old('statut') == 'abandoned' ? 'selected' : '' }}>Abandonné</option>
+                                    <option value="relanced" {{ old('statut') == 'relanced' ? 'selected' : '' }}>Relancé</option>
                                 </select>
                                 <x-input-error :messages="$errors->get('statut')" class="mt-2" />
                             </div>

@@ -24,7 +24,10 @@ class CandidatureFactory extends Factory
             'statut' => fake()->randomElement([
                 'to_review',
                 'interview_scheduled',
-                'offer_received'
+                'offer_received',
+                'rejected',
+                'abandoned',
+                'relanced',
             ]),
             'priorite' => fake()->randomElement([
                 'high',

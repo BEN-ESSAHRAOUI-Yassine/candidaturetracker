@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Enums\CandidatureStatus;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreCandidatureRequest extends FormRequest
 {
@@ -26,7 +28,7 @@ class StoreCandidatureRequest extends FormRequest
             'entreprise' => 'required|string|max:255',
             'poste' => 'required|string|max:255',
             'offre_url' => 'nullable|url',
-            'statut' => 'required',
+            'statut' => ['required', 'string', Rule::enum(CandidatureStatus::class)],
             'priorite' => 'required',
             'notes' => 'nullable|string',
             'date_candidature' => 'required|date'

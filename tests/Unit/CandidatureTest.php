@@ -20,6 +20,9 @@ test('returns correct statut label for each status', function () {
     $candidature->statut = 'abandoned';
     expect($candidature->statut_label)->toBe('Abandonné');
 
+    $candidature->statut = 'relanced';
+    expect($candidature->statut_label)->toBe('Relancé');
+
     $candidature->statut = 'unknown';
     expect($candidature->statut_label)->toBe('Inconnu');
 });

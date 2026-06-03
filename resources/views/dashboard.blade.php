@@ -24,9 +24,9 @@
             $gaugeMax = max($totalCandidatures, 1);
             $gaugeData = [
                 ['value' => $totalCandidatures, 'max' => $gaugeMax, 'label' => 'Total candidatures', 'color' => '#00d4ff', 'href' => route('candidatures.index')],
-                ['value' => $enAttente, 'max' => $gaugeMax, 'label' => 'En attente', 'color' => '#eab308', 'href' => route('candidatures.index', ['statut' => 'to_review'])],
-                ['value' => $entretiensPlanifies, 'max' => $gaugeMax, 'label' => 'Entretiens', 'color' => '#00d4ff', 'href' => route('candidatures.index', ['statut' => 'interview_scheduled'])],
-                ['value' => $offresRecues, 'max' => $gaugeMax, 'label' => 'Offres reçues', 'color' => '#00e676', 'href' => route('candidatures.index', ['statut' => 'offer_received'])],
+                ['value' => $statutsCount['to_review'] ?? 0, 'max' => $gaugeMax, 'label' => 'En attente', 'color' => '#eab308', 'href' => route('candidatures.index', ['statut' => 'to_review'])],
+                ['value' => $statutsCount['interview_scheduled'] ?? 0, 'max' => $gaugeMax, 'label' => 'Entretiens', 'color' => '#00d4ff', 'href' => route('candidatures.index', ['statut' => 'interview_scheduled'])],
+                ['value' => $statutsCount['offer_received'] ?? 0, 'max' => $gaugeMax, 'label' => 'Offres reçues', 'color' => '#00e676', 'href' => route('candidatures.index', ['statut' => 'offer_received'])],
             ];
             $radius = 36;
             $circumference = 2 * pi() * $radius;
@@ -83,6 +83,7 @@
                         'offer_received' => 'Offre reçue',
                         'rejected' => 'Refusé',
                         'abandoned' => 'Abandonné',
+                        'relanced' => 'Relancé',
                     ];
                     $statutColors = [
                         'to_review' => ['dot' => 'bg-yellow-400', 'bar' => 'bg-yellow-400', 'text' => 'text-yellow-400'],
@@ -90,6 +91,7 @@
                         'offer_received' => ['dot' => 'bg-neon-green', 'bar' => 'bg-neon-green', 'text' => 'text-neon-green'],
                         'rejected' => ['dot' => 'bg-red-400', 'bar' => 'bg-red-400', 'text' => 'text-red-400'],
                         'abandoned' => ['dot' => 'bg-gray-500', 'bar' => 'bg-gray-500', 'text' => 'text-gray-400'],
+                        'relanced' => ['dot' => 'bg-purple-400', 'bar' => 'bg-purple-400', 'text' => 'text-purple-400'],
                     ];
                     $total = max($totalCandidatures, 1);
                 @endphp
@@ -137,6 +139,7 @@
                                         @case('offer_received') bg-neon-green @break
                                         @case('rejected') bg-red-400 @break
                                         @case('abandoned') bg-gray-400 @break
+                                        @case('relanced') bg-purple-400 @break
                                     @endswitch
                                 "></span>
                             </div>

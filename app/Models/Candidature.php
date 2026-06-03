@@ -44,6 +44,7 @@ class Candidature extends Model
             'offer_received' => 'Offre reçue',
             'rejected' => 'Refusé',
             'abandoned' => 'Abandonné',
+            'relanced' => 'Relancé',
             default => 'Inconnu'
         };
     }

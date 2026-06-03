@@ -35,6 +35,7 @@
                             <option value="offer_received" {{ request('statut') == 'offer_received' ? 'selected' : '' }}>Offre reçue</option>
                             <option value="rejected" {{ request('statut') == 'rejected' ? 'selected' : '' }}>Refusé</option>
                             <option value="abandoned" {{ request('statut') == 'abandoned' ? 'selected' : '' }}>Abandonné</option>
+                            <option value="relanced" {{ request('statut') == 'relanced' ? 'selected' : '' }}>Relancé</option>
                         </select>
                     </div>
                     <div>
@@ -62,6 +63,7 @@
                         <span class="flex items-center gap-2 font-mono text-[10px] text-text-muted"><span class="status-dot bg-neon-green"></span> Offre</span>
                         <span class="flex items-center gap-2 font-mono text-[10px] text-text-muted"><span class="status-dot bg-red-400"></span> Refusé</span>
                         <span class="flex items-center gap-2 font-mono text-[10px] text-text-muted"><span class="status-dot bg-gray-500"></span> Abandonné</span>
+                        <span class="flex items-center gap-2 font-mono text-[10px] text-text-muted"><span class="status-dot bg-purple-400"></span> Relancé</span>
                     </div>
                 </div>
             </div>
@@ -77,6 +79,7 @@
                         'offer_received' => 'border-l-neon-green',
                         'rejected' => 'border-l-red-400',
                         'abandoned' => 'border-l-gray-500',
+                        'relanced' => 'border-l-purple-400',
                         default => 'border-l-dark-border',
                     };
                     $priorityColor = match($candidature->priorite) {
@@ -108,6 +111,7 @@
                                             @case('offer_received') bg-neon-green @break
                                             @case('rejected') bg-red-400 @break
                                             @case('abandoned') bg-gray-400 @break
+                                            @case('relanced') bg-purple-400 @break
                                         @endswitch
                                     "></span>
                                     <span class="
@@ -117,6 +121,7 @@
                                             @case('offer_received') text-neon-green @break
                                             @case('rejected') text-red-400 @break
                                             @case('abandoned') text-gray-400 @break
+                                            @case('relanced') text-purple-400 @break
                                         @endswitch
                                     ">{{ $candidature->statut_label }}</span>
                                 </span>

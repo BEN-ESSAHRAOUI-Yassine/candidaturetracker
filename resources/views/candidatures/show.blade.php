@@ -113,6 +113,7 @@
                                     @case('offer_received') text-neon-green @break
                                     @case('rejected') text-red-400 @break
                                     @case('abandoned') text-gray-400 @break
+                                    @case('relanced') text-purple-400 @break
                                 @endswitch
                             ">
                                 <span class="status-dot
@@ -122,6 +123,7 @@
                                         @case('offer_received') bg-neon-green @break
                                         @case('rejected') bg-red-400 @break
                                         @case('abandoned') bg-gray-400 @break
+                                        @case('relanced') bg-purple-400 @break
                                     @endswitch
                                 "></span>
                                 {{ $candidature->statut_label }}
@@ -262,7 +264,7 @@
 
                 <!-- Add Interview Form -->
                 @can('update', $candidature)
-                @if ($candidature->statut !== 'abandoned')
+                @if (!in_array($candidature->statut, ['abandoned', 'relanced']))
                     <div class="mt-6 pt-6 border-t border-dark-border">
                         <h4 class="font-mono text-xs text-text-primary uppercase tracking-wider mb-4">Ajouter un entretien</h4>
                         <form method="POST" action="{{ route('entretiens.store', $candidature) }}" class="grid grid-cols-1 sm:grid-cols-2 gap-4">

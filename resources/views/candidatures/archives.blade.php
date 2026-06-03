@@ -35,6 +35,7 @@
                         'offer_received' => '+',
                         'rejected' => '-',
                         'abandoned' => 'x',
+                        'relanced' => '~',
                     };
                 @endphp
                 <div class="flex items-start gap-3 py-2.5 border-b border-dark-border last:border-0 group hover:bg-dark-elevated/30 px-2 -mx-2 rounded transition">
@@ -54,6 +55,7 @@
                             @case('offer_received') text-neon-green bg-neon-green/5 @break
                             @case('rejected') text-red-400 bg-red-400/5 @break
                             @case('abandoned') text-gray-400 bg-gray-400/5 @break
+                            @case('relanced') text-purple-400 bg-purple-400/5 @break
                         @endswitch
                     ">{{ $candidature->statut_label }}</span>
                     <div class="flex items-center gap-1 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity ml-2">
@@ -91,7 +93,7 @@
             <div class="pt-3 mt-2 border-t border-dark-border flex items-center gap-2 text-[10px] text-text-dim font-mono">
                 <span class="text-neon-green">●</span>
                 <span>{{ $candidatures->count() }} entrée(s) ·</span>
-                <span>[?] En attente · [>] Entretien · [+] Offre · [-] Refusé · [x] Abandonné</span>
+                <span>[?] En attente · [>] Entretien · [+] Offre · [-] Refusé · [x] Abandonné · [~] Relancé</span>
             </div>
         </div>
     </div>

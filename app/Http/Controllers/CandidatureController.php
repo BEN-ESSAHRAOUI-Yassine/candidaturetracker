@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\CandidatureStatus;
 use App\Http\Requests\StoreCandidatureRequest;
 use App\Http\Requests\UpdateCandidatureRequest;
 use App\Models\Candidature;
@@ -149,14 +150,14 @@ class CandidatureController extends Controller
     {
         $user = auth()->user();
         $totalCandidatures = $user->candidatures()->count();
-        $enAttente = $user->candidatures()->where('statut', 'to_review')->count();
-        $entretiensPlanifies = $user->candidatures()->where('statut', 'interview_scheduled')->count();
-        $offresRecues = $user->candidatures()->where('statut', 'offer_received')->count();
-        $refusees = $user->candidatures()->where('statut', 'rejected')->count();
         $statistiquesParStatut = $user->candidatures()
             ->selectRaw('statut, count(*) as total')
             ->groupBy('statut')
             ->pluck('total', 'statut');
+        $statutsCount = [];
+        foreach (CandidatureStatus::cases() as $status) {
+            $statutsCount[$status->value] = $statistiquesParStatut->get($status->value, 0);
+        }
         $candidaturesRecent = $user->candidatures()
             ->latest()
             ->take(5)
@@ -168,8 +169,7 @@ class CandidatureController extends Controller
             ->take(5)
             ->get();
         return view('dashboard', compact(
-            'totalCandidatures', 'enAttente', 'entretiensPlanifies',
-            'offresRecues', 'refusees', 'statistiquesParStatut',
+            'totalCandidatures', 'statutsCount', 'statistiquesParStatut',
             'candidaturesRecent', 'prochainsEntretiens'
         ));
     }
